@@ -2,6 +2,11 @@ import type { IHttpRequestOptions, IDataObject } from 'n8n-workflow';
 
 export const BASE_URL = 'https://disify.com/api';
 
+/** Kept equal to package.json by a test; names this node in the API's channel statistics. */
+export const VERSION = '0.1.1';
+
+export const USER_AGENT = `disify-n8n/${VERSION}`;
+
 export type Resource = 'email' | 'domain' | 'bulk';
 
 export interface CheckOptions {
@@ -26,7 +31,7 @@ export function buildRequest(
 ): IHttpRequestOptions {
 	const common = {
 		baseURL: BASE_URL,
-		headers: { Accept: 'application/json' } as IDataObject,
+		headers: { Accept: 'application/json', 'User-Agent': USER_AGENT } as IDataObject,
 		json: true,
 		disableFollowRedirect: true,
 		timeout: 30000,

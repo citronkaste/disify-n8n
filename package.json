@@ -1,6 +1,6 @@
 {
 	"name": "@disify/n8n-nodes-disify",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Disify: detect disposable email addresses and domains",
 	"license": "MIT",
 	"homepage": "https://docs.disify.com/guide/n8n.html",

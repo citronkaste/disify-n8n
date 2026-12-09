@@ -46,6 +46,8 @@ The API key is optional. Core checks work without a credential, within the anony
 2. In n8n, add a **Disify API** credential and paste the key (required in the credential; skip the credential to run without a key). It is sent as the `X-Api-Key` header to `https://disify.com/api` and nowhere else.
 3. Select the credential in the node. Without one, the node sends no key.
 
+Every request, including the credential test, sends `User-Agent: disify-n8n/<version>`. It only names the node: no version of n8n, user or workflow data.
+
 The credential test runs one domain check, which counts against the key's quota. See [authentication](https://docs.disify.com/guide/authentication.html).
 
 ## Example workflow

@@ -6,6 +6,8 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
+import { USER_AGENT } from '../nodes/Disify/request';
+
 export class DisifyApi implements ICredentialType {
 	name = 'disifyApi';
 
@@ -42,6 +44,7 @@ export class DisifyApi implements ICredentialType {
 			baseURL: 'https://disify.com/api',
 			url: '/domain/example.com',
 			method: 'GET',
+			headers: { 'User-Agent': USER_AGENT },
 		},
 	};
 }

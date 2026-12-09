@@ -219,3 +219,17 @@ test('the package declares what n8n verification needs and nothing at runtime', 
 		assert.ok(existsSync(path.join(__dirname, '..', file)), file);
 	}
 });
+
+test('every request and the credential test send User-Agent disify-n8n/<package version>', async () => {
+	const expected = `disify-n8n/${manifest.version}`;
+	for (const [resource, keyed, extra] of [
+		['email', true, { email: 'a@b.com' }],
+		['domain', false, { domain: 'b.com' }],
+		['bulk', true, { entries: 'a@b.com' }],
+	]) {
+		const ctx = context({ keyed, params: { resource, ...extra } });
+		await run(ctx);
+		assert.equal(ctx.calls[0].args[keyed ? 1 : 0].headers['User-Agent'], expected, resource);
+	}
+	assert.equal(new DisifyApi().test.request.headers['User-Agent'], expected);
+});
